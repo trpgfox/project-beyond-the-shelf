@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#efe6d5" />
+    <link rel="icon" href="data:," />
+    <title>책장 너머 — 나만의 미니어처 책방 정리</title>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="game-canvas" aria-label="책장 너머 1인칭 3D 책방"></canvas>
+
+      <!-- Minimal Cozy Top Bar (Coins / Collection / Free Delivery Timer / Mute) -->
+      <header id="top-hud">
+        <div class="hud-pill">
+          <span class="pill-label">책방 자금</span>
+          <strong id="coins-value">0</strong>
+        </div>
+        <div class="hud-pill">
+          <span class="pill-label">컬렉션</span>
+          <strong><span id="catalog-value">0</span>/30</strong>
+        </div>
+        <div class="hud-pill accent">
+          <span class="pill-label">무료배송</span>
+          <strong id="delivery-value">00:15</strong>
+        </div>
+        <button id="mute-btn" class="icon-btn" type="button" aria-label="소리 켜기/끄기">🔊</button>
+      </header>
+
+      <!-- Active Objective / Guide Banner -->
+      <section id="guide-banner" aria-live="polite">
+        <span id="guide-step-badge">STEP 1</span>
+        <p id="guide-text">화면을 좌우로 돌리거나 [⟲/⟳]·[가까운 책 줍기]로 바닥 책을 집어보세요!</p>
+      </section>
+
+      <!-- Right-Hand Active Book Pill -->
+      <div id="held-book-pill" class="hidden" aria-live="polite">
+        <span id="held-stack-count" class="held-count">1/5권</span>
+        <div class="held-meta">
+          <strong id="held-book-title">별이 내리는 심야 다방 4권</strong>
+          <small id="held-book-hint">추천: ① 심야 다방 책장</small>
+        </div>
+        <button id="cycle-hand-btn" class="held-swap-btn" type="button" title="손에 든 책 순서 바꾸기">⇅</button>
+      </div>
+
+      <!-- Phone App Switcher 3D Bookcase Carousel HUD -->
+      <section id="carousel-hud" class="hidden" aria-label="책장 넘기기 캐러셀">
+        <div class="carousel-title-pill">
+          <span id="carousel-index-tag" class="sw-tag">1 / 4</span>
+          <strong id="carousel-bookcase-title">① 심야 다방 책장</strong>
+          <small id="carousel-bookcase-sub">3 / 4권 · 오른손 책과 딱 맞아요!</small>
+        </div>
+        <div class="carousel-nav-row">
+          <button id="carousel-prev-btn" class="carousel-arrow" type="button" aria-label="이전 책장">◀</button>
+          <button id="carousel-enter-btn" class="ctx-btn primary" type="button">📖 이 책장 정리하기</button>
+          <button id="carousel-next-btn" class="carousel-arrow" type="button" aria-label="다음 책장">▶</button>
+        </div>
+        <div class="carousel-dots" id="carousel-dots">
+          <span class="dot active" data-idx="0"></span>
+          <span class="dot" data-idx="1"></span>
+          <span class="dot" data-idx="2"></span>
+          <span class="dot" data-idx="3"></span>
+        </div>
+      </section>
+
+      <!-- Clicker-Friendly Camera & Action Controls (No-drag one-tap comfort!) -->
+      <section id="clicker-dock" aria-label="시점 전환 및 원탭 정리 컨트롤">
+        <!-- Row 1: Contextual secondary quick actions -->
+        <div id="context-bar">
+          <button id="ctx-primary-btn" class="ctx-btn primary" type="button">🗂️ 책장 넘겨 정리</button>
+          <button id="ctx-secondary-btn" class="ctx-btn" type="button">📦 책 매입·쏟기</button>
+        </div>
+
+        <!-- Row 2: Floor Clicker Spin & 1-Tap Pickup -->
+        <div id="floor-clicker-row" class="clicker-row">
+          <button id="turn-left-btn" class="turn-btn" type="button" aria-label="왼쪽 90도 회전">⟲ 90°</button>
+          <button id="auto-pick-btn" class="clicker-main-btn" type="button">✨ 가까운 책 줍기</button>
+          <button id="turn-right-btn" class="turn-btn" type="button" aria-label="오른쪽 90도 회전">90° ⟳</button>
+        </div>
+
+        <!-- Row 2 (Alt): Shelf Ladder X/Y & 1-Tap Place -->
+        <div id="shelf-clicker-row" class="clicker-row hidden">
+          <button id="shelf-prev-btn" class="turn-btn" type="button" aria-label="왼쪽 책장">◀ 책장</button>
+          <button id="ladder-down-btn" class="mini-step-btn" type="button" aria-label="사다리 아래">▼</button>
+          <button id="quick-place-btn" class="clicker-main-btn" type="button">📖 오른손 책 꽂기</button>
+          <button id="ladder-up-btn" class="mini-step-btn" type="button" aria-label="사다리 위">▲</button>
+          <button id="shelf-next-btn" class="turn-btn" type="button" aria-label="오른쪽 책장">책장 ▶</button>
+        </div>
+      </section>
+
+      <!-- Toast Message -->
+      <div id="toast" class="hidden" role="status"></div>
+
+      <!-- Management Drawer: Convenience Unlocks / Barter & Regional Books / Collection -->
+      <section id="drawer-overlay" class="hidden" aria-label="책방 관리 서랍">
+        <div class="drawer-sheet">
+          <div class="drawer-tabs">
+            <button class="tab-btn active" data-tab="tools" type="button">편의성 해금</button>
+            <button class="tab-btn" data-tab="mail" type="button">지역책·물물거래</button>
+            <button class="tab-btn" data-tab="catalog" type="button">책등 컬렉션</button>
+            <button id="drawer-close-btn" class="icon-btn" type="button">✕</button>
+          </div>
+          <div id="drawer-body" class="drawer-body"></div>
+        </div>
+      </section>
+
+      <!-- Clean Cozy Wooden Bottom Navigation Bar (No Doom HUD) -->
+      <footer id="bottom-nav">
+        <button id="floor-btn" class="nav-btn active" type="button">
+          <span class="btn-icon">🧦</span>
+          <span>바닥 줍기</span>
+        </button>
+        <button id="carousel-btn" class="nav-btn" type="button">
+          <span class="btn-icon">🗂️</span>
+          <span>책장목록</span>
+        </button>
+        <button id="shop-btn" class="nav-btn" type="button">
+          <span class="btn-icon">✨</span>
+          <span>편의성</span>
+        </button>
+        <button id="trade-btn" class="nav-btn" type="button">
+          <span class="btn-icon">🥕</span>
+          <span>지역·교환</span>
+        </button>
+        <button id="switcher-handle" type="button" aria-label="책장 작업목록 열기">
+          <span class="handle-pill"></span>
+        </button>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

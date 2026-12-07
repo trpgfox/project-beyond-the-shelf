@@ -1,0 +1,29 @@
+{
+  "name": "project-beyond-the-shelf",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc && vite build",
+    "build:artifact": "tsc && node scripts/build-artifact.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "playwright test",
+    "test:sim": "playwright test tests/sim.spec.ts --project=desktop-chrome",
+    "test:bot": "playwright test tests/bot.spec.ts",
+    "inspect:canvas": "node scripts/inspect-threejs-canvas.mjs --manifest artifacts/evidence.json --url http://127.0.0.1:5188 --seed 42",
+    "verify": "npm run build:artifact && playwright test && npm run inspect:canvas"
+  },
+  "dependencies": {
+    "three": "^0.184.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^25.9.0",
+    "@types/pngjs": "^6.0.5",
+    "@types/three": "^0.184.1",
+    "pngjs": "^7.0.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.13"
+  }
+}

@@ -1,0 +1,558 @@
+:root {
+  --wood-dark: #4b3321;
+  --wood-mid: #7d5636;
+  --wood-light: #d7b485;
+  --linen: #f7efe0;
+  --sage: #4c6b57;
+  --gold: #e7b44b;
+  --ink: #2a1e15;
+  --shadow: rgba(28, 18, 10, 0.34);
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #231a12;
+  color: var(--ink);
+  touch-action: none;
+}
+
+#app {
+  position: relative;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Top HUD */
+#top-hud {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.hud-pill {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: rgba(247, 239, 224, 0.92);
+  border: 1.5px solid rgba(125, 86, 54, 0.45);
+  box-shadow: 0 3px 10px var(--shadow);
+  backdrop-filter: blur(6px);
+  font-size: 12px;
+}
+
+.hud-pill.accent {
+  background: rgba(255, 241, 206, 0.95);
+  border-color: var(--gold);
+}
+
+.pill-label {
+  color: #6b523d;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.hud-pill strong {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.icon-btn {
+  pointer-events: auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(125, 86, 54, 0.5);
+  background: rgba(247, 239, 224, 0.92);
+  color: var(--ink);
+  font-size: 15px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 10px var(--shadow);
+}
+
+/* Guide Banner */
+#guide-banner {
+  position: absolute;
+  top: calc(max(10px, env(safe-area-inset-top)) + 44px);
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(42, 30, 21, 0.82);
+  border: 1px solid rgba(231, 180, 75, 0.55);
+  color: #fdf6e8;
+  font-size: 11.5px;
+  line-height: 1.35;
+  pointer-events: none;
+  z-index: 11;
+}
+
+#guide-step-badge {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--gold);
+  color: #2a1e15;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+#guide-text {
+  margin: 0;
+}
+
+/* Right-Hand Active Book Pill */
+#held-book-pill {
+  position: absolute;
+  top: calc(max(10px, env(safe-area-inset-top)) + 92px);
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  border-radius: 11px;
+  background: rgba(247, 239, 224, 0.95);
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.28);
+  z-index: 13;
+  max-width: calc(100% - 20px);
+}
+
+.held-count {
+  padding: 2px 7px;
+  border-radius: 8px;
+  background: var(--sage);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.held-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.held-meta strong {
+  font-size: 11.5px;
+  color: var(--ink);
+}
+
+.held-meta small {
+  font-size: 10px;
+  color: #6b523d;
+}
+
+.held-swap-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(125, 86, 54, 0.45);
+  background: #fff9ec;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* Phone App Switcher Live 3D Carousel HUD */
+#carousel-hud {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 86px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 16;
+}
+
+.carousel-title-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: rgba(247, 239, 224, 0.95);
+  border: 2px solid var(--gold);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34);
+  text-align: center;
+}
+
+.sw-tag {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--sage);
+  color: #fff;
+}
+
+.carousel-title-pill strong {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.carousel-title-pill small {
+  font-size: 11px;
+  color: #5c4633;
+}
+
+.carousel-nav-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.carousel-arrow {
+  width: 42px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(125, 86, 54, 0.65);
+  background: rgba(247, 239, 224, 0.95);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 3px 10px var(--shadow);
+}
+
+.carousel-dots {
+  display: flex;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(34, 24, 16, 0.68);
+}
+
+.carousel-dots .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(247, 239, 224, 0.4);
+  transition: transform 0.18s, background 0.18s;
+}
+
+.carousel-dots .dot.active {
+  background: #ffd978;
+  transform: scale(1.28);
+}
+
+/* Clicker-Friendly Camera & 1-Tap Action Dock */
+#clicker-dock {
+  position: absolute;
+  bottom: 80px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  pointer-events: none;
+  z-index: 14;
+}
+
+#context-bar {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ctx-btn {
+  pointer-events: auto;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(125, 86, 54, 0.6);
+  background: rgba(247, 239, 224, 0.94);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  box-shadow: 0 3px 10px var(--shadow);
+  cursor: pointer;
+}
+
+.ctx-btn.primary {
+  background: linear-gradient(180deg, #f3cb6c, #dca23a);
+  border-color: #8a5c14;
+  color: #2b1a09;
+}
+
+.clicker-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.turn-btn,
+.mini-step-btn,
+.clicker-main-btn {
+  pointer-events: auto;
+  height: 38px;
+  border-radius: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.turn-btn {
+  padding: 0 11px;
+  border: 1.5px solid rgba(125, 86, 54, 0.65);
+  background: rgba(247, 239, 224, 0.95);
+  color: var(--ink);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.mini-step-btn {
+  width: 34px;
+  border: 1.5px solid rgba(125, 86, 54, 0.65);
+  background: rgba(247, 239, 224, 0.95);
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.clicker-main-btn {
+  flex: 1;
+  max-width: 175px;
+  padding: 0 12px;
+  border: 1.5px solid #2e4d3a;
+  background: linear-gradient(180deg, #628971, #466653);
+  color: #fffdf8;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+/* Toast */
+#toast {
+  position: absolute;
+  bottom: 176px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: rgba(34, 24, 16, 0.92);
+  border: 1px solid rgba(255, 217, 120, 0.65);
+  color: #fff6df;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  max-width: calc(100% - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  z-index: 30;
+  pointer-events: none;
+}
+
+/* Clean Cozy Wooden Bottom Navigation Bar */
+#bottom-nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 8px 10px calc(15px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, #754f32 0%, #4b311e 100%);
+  border-top: 2.5px solid #d9b17c;
+  box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.4);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  z-index: 15;
+}
+
+.nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 48px;
+  border-radius: 10px;
+  border: 1.5px solid #cfa572;
+  background: linear-gradient(180deg, #f7efe0, #e3d2b6);
+  color: var(--ink);
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.nav-btn.active {
+  background: linear-gradient(180deg, #648770, #466350);
+  border-color: #c8e3cf;
+  color: #fffdf8;
+}
+
+.btn-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* Home Bar Handle for Phone App Switcher */
+#switcher-handle {
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 12px;
+  border: none;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.handle-pill {
+  width: 96px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(247, 239, 224, 0.72);
+}
+
+/* Management Drawer */
+#drawer-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 18, 12, 0.56);
+  display: flex;
+  align-items: flex-end;
+  z-index: 26;
+}
+
+.drawer-sheet {
+  width: 100%;
+  max-height: 75%;
+  background: var(--linen);
+  border-top: 3px solid var(--wood-mid);
+  border-radius: 18px 18px 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.drawer-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  background: #eadbc3;
+  border-bottom: 1px solid rgba(125, 86, 54, 0.3);
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 8px 6px;
+  border-radius: 9px;
+  border: 1px solid rgba(125, 86, 54, 0.4);
+  background: #f7efe0;
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: var(--sage);
+  color: #fff;
+  border-color: var(--sage);
+}
+
+.drawer-body {
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  touch-action: pan-y;
+}
+
+.card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fffaf0;
+  border: 1.5px solid rgba(125, 86, 54, 0.3);
+}
+
+.card-row h4 {
+  margin: 0 0 2px;
+  font-size: 13px;
+}
+
+.card-row p {
+  margin: 0;
+  font-size: 11px;
+  color: #6b523d;
+}
+
+.buy-btn {
+  flex-shrink: 0;
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: none;
+  background: var(--sage);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.buy-btn:disabled {
+  background: #b7aa97;
+  cursor: default;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #e1d3bc;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #648770, #e7b44b);
+}
